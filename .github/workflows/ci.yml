@@ -41,6 +41,13 @@ jobs:
         id: chrome
         uses: browser-actions/setup-chrome@v1
 
+      - name: Wrap Chrome without the browser sandbox
+        run: |
+          wrapper="$RUNNER_TEMP/chrome-no-sandbox"
+          printf '#!/bin/sh\nexec "%s" --no-sandbox --disable-dev-shm-usage "$@"\n' \
+            "${{ steps.chrome.outputs.chrome-path }}" >"$wrapper"
+          chmod +x "$wrapper"
+
       - name: Install dependencies
         working-directory: component
         run: npm ci
@@ -49,7 +56,9 @@ jobs:
         working-directory: component
         run: npm run test:ci
         env:
-          CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
+          # GitHub's Ubuntu runners disable unprivileged user namespaces, so
+          # Chrome's own sandbox cannot start; the wrapper adds --no-sandbox.
+          CHROME_BIN: ${{ runner.temp }}/chrome-no-sandbox
 
       - name: Build
         working-directory: component
