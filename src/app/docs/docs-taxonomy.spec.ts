@@ -9,9 +9,9 @@ const SYSCALL_PAGES = DOC_PAGES.filter((page) => page.group === 'Syscall (2)');
 
 // origin/main docs/manifest.json already reports proc=48 and core=13 (IDs 84/85 included).
 const SUBSYSTEM_COUNTS: Readonly<Record<string, number>> = {
-  proc: 48,
-  fs: 6,
-  abi: 26,
+  proc: 54,
+  fs: 10,
+  abi: 27,
   dl: 2,
   mod: 4,
 };
@@ -19,12 +19,12 @@ const SUBSYSTEM_COUNTS: Readonly<Record<string, number>> = {
 const CATEGORY_COUNTS: Readonly<Record<string, number>> = {
   core: 13,
   ipc: 1,
-  memory: 2,
-  process: 22,
+  memory: 7,
+  process: 23,
   signal: 4,
   thread: 6,
-  fs: 6,
-  abi: 26,
+  fs: 10,
+  abi: 27,
   dl: 2,
   mod: 4,
 };
