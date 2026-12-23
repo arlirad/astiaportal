@@ -96,7 +96,7 @@ describe('Section 1 command documentation', () => {
       expect(page.aliases).toEqual([`docs-1-${name}`]);
       expect(page.title).toBe(`${name}(1)`);
       expect(page.sourcePath).toBe(`docs/1/${name}.md`);
-      expect(page.implementationPath.endsWith(`/${name}.c`)).toBeTrue();
+      expect(page.implementationPath?.endsWith(`/${name}.c`)).toBeTrue();
       expect(page.contentKind).toBe('markdown');
       expect(page.summary).not.toContain('\n');
       expect('content' in page).toBeFalse();
