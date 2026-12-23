@@ -60,8 +60,8 @@ export const NAV_LINKS: readonly NavLink[] = [
 
 export const SNAPSHOT: readonly Snapshot[] = [
   { value: 'C++20', label: 'Freestanding kernel' },
-  { value: 'x86_64', label: 'Production target (virt/pc)' },
-  { value: 'QEMU', label: 'PVH direct boot' },
+  { value: '12', label: 'Architecture ports' },
+  { value: 'QEMU', label: 'PVH and EFI/UKI boot' },
   { value: 'MIT', label: 'Open source license' },
 ];
 
@@ -111,8 +111,8 @@ export const CAPABILITIES: readonly Capability[] = [
 ];
 
 export const SUPPORTED: readonly string[] = [
-  'x86_64 QEMU virt or pc platforms with PVH direct boot',
-  'AArch64 QEMU virt early-boot stage, not a full kernel boot',
+  'x86_64 QEMU virt or pc platforms with PVH direct boot (production port)',
+  'Twelve architecture ports - x86_64 production plus aarch64, armv7, i686, mips, mips64, ppc32, ppc64, riscv32, riscv64, sparc and sparc64 in bring-up',
   'Raw cpio initrds and single-member gzip or zstd containers',
   'Read-write ext2/ext3/ext4 regular-file and directory access',
   'Bounded Ethernet, IPv4/ICMP/ARP, UDP, and TCP modules with AF_INET sockets',
@@ -122,8 +122,8 @@ export const SUPPORTED: readonly string[] = [
 export const NOT_GOALS: readonly string[] = [
   'A production-ready, general-purpose operating system',
   'A complete POSIX implementation',
-  'A complete TCP/IP stack or general network conformance',
-  'Portable hardware support or a general-purpose USB stack',
+  'General network conformance beyond the bounded IPv4/ICMP/ARP, UDP, TCP and PPP stack',
+  'Portable hardware support or a general-purpose USB stack beyond the supported host and gadget controllers',
 ];
 
 export const ROADMAP: readonly RoadmapItem[] = [

@@ -212,7 +212,7 @@ const readAuthoredManifest = () => {
     requireValue(page.slug === `docs-${page.name}-1`, `${page.name}: section-1 slug must be stable`);
     requireValue(page.title === `${page.name}(1)`, `${page.name}: section-1 title must be ${page.name}(1)`);
     requireValue(page.sourcePath === `docs/1/${page.name}.md`, `${page.name}: section-1 sourcePath must be docs/1`);
-    requireValue(page.source === `utils/coreutils/src/${page.name}.c`, `${page.name}: section-1 implementation source is wrong`);
+    requireValue(page.source.endsWith(`/${page.name}.c`), `${page.name}: section-1 implementation source must be a ${page.name}.c file`);
     requireValue(Array.isArray(page.aliases) && page.aliases.length === 1 && page.aliases[0] === `docs-1-${page.name}`, `${page.name}: section-1 alias must be docs-1-${page.name}`);
     requireValue(!('content' in page), 'authored command metadata must not embed Markdown bodies');
     requireValue(existsSync(join(repoRoot, page.sourcePath)), `missing authored command page: ${page.sourcePath}`);

@@ -99,9 +99,12 @@ describe('Authored documentation sources', () => {
     expect(
       DOC_PAGES.filter((page) => page.group === 'Design note').map((page) => page.sourcePath).sort(),
     ).toEqual([
+      'docs/ap-mode-design.md',
       'docs/ctest.md',
       'docs/openssh-port.md',
+      'docs/ppc64-pseries-boot.md',
       'docs/sanitizer-ci.md',
+      'docs/wifi-stack.md',
       'docs/zsh-vga.md',
     ]);
 
