@@ -1,6 +1,6 @@
 import type { DocPage } from './docs.model';
 
-export const CANONICAL_SYSCALL_IDS: readonly number[] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96];
+export const CANONICAL_SYSCALL_IDS: readonly number[] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98];
 
 export const DOCS_MANIFEST: readonly DocPage[] = [
   {
@@ -459,7 +459,7 @@ export const DOCS_MANIFEST: readonly DocPage[] = [
     slug: "docs-sigtimedwait-7",
     title: "sigtimedwait(7)",
     group: "Manual page",
-    summary: "sigtimedwait(set, info, timeout) consumes the lowest-numbered matching pending signal from the calling thread or process. A non-null timeout is a relative interval; invalid time...",
+    summary: "sigtimedwait(set, info, timeout) consumes the lowest-numbered matching pending signal from the calling thread or process. The set carries both the classic and the realtime half....",
     sourcePath: "docs/7/sigtimedwait.md",
     contentKind: "markdown",
     aliases: ["docs-7-sigtimedwait"],
@@ -567,7 +567,7 @@ export const DOCS_MANIFEST: readonly DocPage[] = [
     slug: "docs-signals-7",
     title: "signals(7)",
     group: "Manual page",
-    summary: "signals - signal namespace, delivery, and unsupported POSIX surface Astia implements the classic 1..31 signal namespace only. It does not provide POSIX realtime signals: there a...",
+    summary: "signals - signal namespace, delivery, and queued realtime signals Astia implements the classic 1..31 signal namespace and the POSIX realtime extension. Realtime signals are SIGR...",
     sourcePath: "docs/7/signals.md",
     contentKind: "markdown",
     aliases: ["docs-7-signals","docs-signals"],
@@ -928,7 +928,7 @@ export const DOCS_MANIFEST: readonly DocPage[] = [
     category: "signal",
     syscallId: 22,
     synopsisKind: "public",
-    synopsis: "long astia_sigprocmask(int32_t how, uint32_t set, uint32_t* old);",
+    synopsis: "long astia_sigprocmask(int32_t how, const astia_sigset_t* set, astia_sigset_t* old);",
   },
   {
     slug: "syscall-23-thread-create2",
@@ -1320,7 +1320,7 @@ export const DOCS_MANIFEST: readonly DocPage[] = [
     category: "abi",
     syscallId: 50,
     synopsisKind: "public",
-    synopsis: "long astia_sigwait(const uint32_t* set, int32_t* signal);",
+    synopsis: "long astia_sigwait(const astia_sigset_t* set, int32_t* signal);",
   },
   {
     slug: "syscall-51-sigaltstack",
@@ -1460,7 +1460,7 @@ export const DOCS_MANIFEST: readonly DocPage[] = [
     category: "abi",
     syscallId: 60,
     synopsisKind: "public",
-    synopsis: "long astia_sigpending(uint32_t* set);",
+    synopsis: "long astia_sigpending(astia_sigset_t* set);",
   },
   {
     slug: "syscall-61-sigtimedwait",
@@ -1474,7 +1474,7 @@ export const DOCS_MANIFEST: readonly DocPage[] = [
     category: "abi",
     syscallId: 61,
     synopsisKind: "public",
-    synopsis: "long astia_sigtimedwait(const uint32_t* set, astia_siginfo_t* info, const astia_timespec* timeout);",
+    synopsis: "long astia_sigtimedwait(const astia_sigset_t* set, astia_siginfo_t* info, const astia_timespec* timeout);",
   },
   {
     slug: "syscall-62-clock-getres",
@@ -1965,5 +1965,33 @@ export const DOCS_MANIFEST: readonly DocPage[] = [
     syscallId: 96,
     synopsisKind: "public",
     synopsis: "long astia_madvise(void* addr, uint64_t len, uint32_t advice);",
+  },
+  {
+    slug: "syscall-97-sigqueue",
+    title: "sigqueue(2)",
+    group: "Syscall (2)",
+    summary: "Queue a signal together with a pointer-sized payload. pid selects the target exactly like kill: a positive value names one process, zero the caller's process group, -1 every pro...",
+    sourcePath: "docs/2/proc/signal/sigqueue.md",
+    contentKind: "markdown",
+    implementationPath: "kernel/src/proc/syscalls/signal/sigqueue.cpp",
+    subsystem: "proc",
+    category: "signal",
+    syscallId: 97,
+    synopsisKind: "public",
+    synopsis: "long astia_sigqueue(int32_t pid, int32_t signal, astia_sigval_t value);",
+  },
+  {
+    slug: "syscall-98-sysctl",
+    title: "sysctl(2)",
+    group: "Syscall (2)",
+    summary: "Read or write a kernel tunable by path. path is a NUL-terminated dotted name such as proc.hostname. The registry decides which names exist and what each value holds: a 32- or 64...",
+    sourcePath: "docs/2/abi/sysctl.md",
+    contentKind: "markdown",
+    implementationPath: "kernel/src/sys/syscalls/sysctl.cpp",
+    subsystem: "abi",
+    category: "abi",
+    syscallId: 98,
+    synopsisKind: "public",
+    synopsis: "long astia_sysctl(const char* path, void* value, uint64_t* len, uint32_t flags);",
   }
 ];
